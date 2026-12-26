@@ -1,129 +1,128 @@
-# 📸 ChurchPhoto Pro - Sistema de Pós-Processamento Fotográfico para Cultos e Eventos
+<div align="center">
 
-Aplicação web Full-Stack híbrida para pós-processamento fotográfico de alta fidelidade voltada para igrejas e eventos de adoração. O sistema combina o poder de raciocínio de visão computacional da **Google Gemini API** (Google AI Studio com Structured Outputs) com uma **Engine Determinística** matemática em Python (OpenCV, Pillow, NumPy, SciPy) e uma **Interface Moderna** (Next.js / React + Tailwind CSS) com comparador visual "Antes / Depois".
+# 📸 ChurchPhoto Pro — AI Culling & Deterministic DSLR Studio
 
----
+**Motor determinístico de colorimetria óptica, curadoria com IA (Gemini) e estúdio web DSLR para fotografia de eventos com iluminação cênica**  
+*AI-assisted photo culling & deterministic DSLR colorimetry engine (FastAPI, OpenCV, Gemini Structured Outputs & Live Web Studio)*
 
-## 🌟 Principais Recursos
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Web_Studio-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=0B1020&labelColor=0B1020)](https://zaczusantos-ops.github.io/enhacepics/)
+[![Python FastAPI](https://img.shields.io/badge/Backend-FastAPI_%7C_OpenCV-818CF8?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=0B1020)](#português)
+[![Gemini API](https://img.shields.io/badge/AI-Gemini_Structured_Outputs-F59E0B?style=for-the-badge&logo=googlegemini&logoColor=white&labelColor=0B1020)](#english)
+[![Next.js](https://img.shields.io/badge/Frontend-Next.js_%7C_Canvas_Studio-38BDF8?style=for-the-badge&logo=nextdotjs&logoColor=white&labelColor=0B1020)](#english)
 
-1. **Cérebro Analítico (Gemini Structured Outputs)**:
-   - System Instruction treinada para colorimetria de cultos e eventos com iluminação cênica.
-   - Retorno estritamente tipado em JSON via `response_schema` com Pydantic (`exposure_compensation`, `temperature_kelvin`, `tint`, `contrast`, `highlights_recovery`, `shadows_lift`, `saturation`, `stage_led_tint_suppression`, `blue_led_attenuation`, `red_magenta_attenuation`, `skin_tone_protection_strength`, `denoise_strength`, `unsharp_mask_amount`).
-2. **Engine Determinística de Imagem**:
-   - **Balanço de Branco Físico**: Calibração Kelvin (2500K a 9000K) e Tint via curvas Planckianas.
-   - **Curvas de Tom & Faixa Dinâmica**: Recuperação de realces estourados em telões LED e elevação suave de sombras na congregação.
-   - **Atenuação de LEDs Cênicos**: Filtro seletivo nos canais de croma para canhões PAR LED azuis, cianos, magentas e vermelhos.
-   - **Proteção Estrita de Tom de Pele (Melanina)**: Segmentação em espaços de cor HSV e YCrCb/Lab para manter os rostos dos membros naturais e saudáveis, sem distorções generativas que alterem identidades.
-   - **Denoise Alto-ISO & Unsharp Masking**: Filtro bilateral para ruído de baixa luz e máscara de nitidez adaptativa.
-   - **Suporte a Formatos RAW**: Carregamento de JPEG, PNG, TIFF e leitura de arquivos RAW de câmeras DSLR (.CR2, .NEF, .ARW, .DNG).
-3. **Interface de Usuário Profissional**:
-   - Comparador Antes / Depois interativo com modo Split-Slider, Lado a Lado e Zoom 200%.
-   - Fila de processamento em lote com status em tempo real e badges de diagnóstico.
-   - Painel de telemetria e sliders para ajustes finos em tempo real.
-   - Presets específicos para cultos (Culto Contemporâneo, Tradicional, Louvor Intimista, Evento Externo).
+[🇧🇷 Português](#português) · [🇺🇸 English](#english) · [🚀 Abrir Web Studio](https://zaczusantos-ops.github.io/enhacepics/)
+
+</div>
 
 ---
 
-## 🔑 Configuração de Deploy Key (GitHub)
+## Português
 
-Para versionar este projeto diretamente no repositório GitHub com a chave SSH gerada:
+O **ChurchPhoto Pro** é uma plataforma híbrida de visão computacional e pós-processamento fotográfico criada para lidar com um dos cenários mais desafiadores da colorimetria digital: **eventos e cultos com iluminação cênica LED intensa (PAR LED azul, ciano, magenta e vermelho) em ambientes de baixa luminosidade**.
 
-- **Chave Pública**:
-```text
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHlJhj5gYfeaR190Yp8e4v/p/HOsORE6CZLX1iWwAO3f deploy-enhancepics-church-photo
-```
+Em vez de aplicar filtros generativos que distorcem rostos, o sistema combina **raciocínio analítico da Google Gemini API (Structured Outputs com Pydantic)** com um **pipeline matemático determinístico** em OpenCV/NumPy/SciPy (além de um **Estúdio Web interativo no GitHub Pages**).
 
-No GitHub:
-1. Acesse seu repositório $\rightarrow$ **Settings** $\rightarrow$ **Deploy keys**.
-2. Clique em **Add deploy key**, cole a chave acima e marque **Allow write access**.
+### ✨ Principais Recursos
 
----
+1. **Estúdio Web Interativo (GitHub Pages):**
+   - Interface responsiva (tema escuro/claro) com processamento em **HTML5 Canvas**, comparador **Antes / Depois**, exportação em lote via **JSZip** e sincronização opcional com **Supabase**.
+   - **Funil de Curadoria Inteligente (3 Estágios):** Deduplicação de fotos em sequência (*burst*), ranking técnico de nitidez/olhos abertos e sugestão de recorte inteligente (*Smart Crop*).
+   - **Equipes & Presets Compartilhados:** Biblioteca de presets reutilizáveis para equipes de mídia.
+2. **Engine Determinística de Colorimetria & Óptica (`backend/app/engine/`):**
+   - **Balanço de Branco Físico (`color_curves.py`):** Calibração Kelvin ($2500\text{K}$ a $9000\text{K}$), tint e curvas de tom/faixa dinâmica (recuperação de realces em telões LED e elevação suave de sombras).
+   - **Supressão de LEDs Cênicos (`stage_lighting.py`):** Atenuação seletiva de canais de croma saturados por canhões PAR LED azuis, cianos e magentas.
+   - **Proteção Estrita de Tons de Pele (`skin_tones.py`):** Segmentação nos espaços de cor **HSV / YCrCb / Lab** preservando melanina e fidelidade facial.
+   - **Óptica, Bokeh e Nitidez (`depth_bokeh.py`, `optical_corrections.py`, `denoise_sharpen.py`):** Simulação de profundidade de campo, correções ópticas, filtro bilateral para ruído alto-ISO e *Unsharp Masking* adaptativo.
+   - **Leitura de Formatos DSLR RAW (`raw_loader.py`):** Suporte a JPEG, PNG, TIFF e arquivos RAW (`.CR2`, `.NEF`, `.ARW`, `.DNG`).
+3. **Análise Estruturada via Gemini (`backend/app/services/gemini_analyzer.py`):**
+   - Retorno JSON estritamente tipado (`response_schema` + Pydantic) recomendando parâmetros determinísticos de exposição, temperatura, atenuação de LED e proteção de pele.
 
-## 🚀 Como Executar
-
-### 1. Instalação das Dependências (Backend Python)
-```bash
-pip install -r backend/requirements.txt
-```
-
-### 2. Configuração da Chave da Gemini API (Opcional)
-Crie um arquivo `.env` a partir do `.env.example` ou insira a chave diretamente no botão da interface web:
-```env
-GEMINI_API_KEY=AIzaSy_SUA_CHAVE_AQUI
-```
-
-### 3. Iniciar o Servidor & Estúdio Web
-Execute o script PowerShell:
-```powershell
-.\start.ps1
-```
-Ou diretamente com o Uvicorn:
-```bash
-python -m uvicorn backend.app.main:app --port 8000 --reload
-```
-Acesse no navegador:
-👉 **http://localhost:8000** (Interface Web Completa)  
-👉 **http://localhost:8000/docs** (Documentação Interativa Swagger/OpenAPI)
-
----
-
-## 📁 Estrutura de Diretórios
+### 📁 Arquitetura do Repositório
 
 ```text
-enhancepics/
+enhacepics/
+├── index.html & app.js          # Estúdio Web responsivo (GitHub Pages)
 ├── backend/
 │   ├── app/
-│   │   ├── config.py                # Configurações e modelos Gemini
-│   │   ├── main.py                  # API FastAPI e endpoints
-│   │   ├── schemas/
-│   │   │   └── colorimetry.py       # Pydantic Schemas tipados
-│   │   ├── services/
-│   │   │   └── gemini_analyzer.py   # Análise Gemini com Structured JSON
-│   │   └── engine/
-│   │       ├── processor.py         # Pipeline unificado determinístico
-│   │       ├── color_curves.py      # Kelvin, Tint, Exposure, S-Curves
-│   │       ├── stage_lighting.py    # Atenuação de LEDs cênicos de palco
-│   │       ├── skin_tones.py        # Proteção de tons de pele humana
-│   │       ├── denoise_sharpen.py   # Bilateral Denoise e Unsharp Mask
-│   │       └── raw_loader.py        # Leitor de múltiplos formatos e RAW
-│   ├── static/
-│   │   └── index.html               # Estúdio Web com Comparador Antes/Depois
+│   │   ├── main.py              # API FastAPI (Auth JWT, Teams, Culling, DSLR)
+│   │   ├── config.py            # Configurações & modelos Gemini
+│   │   ├── engine/              # Pipeline determinístico (OpenCV / NumPy / SciPy)
+│   │   │   ├── processor.py
+│   │   │   ├── color_curves.py
+│   │   │   ├── stage_lighting.py
+│   │   │   ├── skin_tones.py
+│   │   │   ├── depth_bokeh.py
+│   │   │   ├── optical_corrections.py
+│   │   │   ├── denoise_sharpen.py
+│   │   │   └── raw_loader.py
+│   │   ├── schemas/             # Schemas Pydantic (colorimetry, auth, enterprise)
+│   │   └── services/            # Gemini analyzer, culling funnel, auth & DB
+│   ├── static/index.html        # Interface estática servida pelo backend
 │   ├── requirements.txt
-│   └── tests/
-│       ├── test_engine.py
-│       └── test_gemini_schema.py
-├── frontend/
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── layout.tsx
-│   │   │   ├── page.tsx
-│   │   │   └── globals.css
-│   │   ├── components/
-│   │   │   ├── BeforeAfterSlider.tsx # Componente Comparador Antes/Depois
-│   │   │   ├── DropzoneUpload.tsx    # Drag-and-drop de múltiplos uploads
-│   │   │   ├── ProcessingQueue.tsx   # Fila de processamento em lote
-│   │   │   ├── ParameterInspector.tsx# Sliders para ajuste fino
-│   │   │   ├── PresetsBar.tsx        # Presets específicos de culto
-│   │   │   ├── HistogramViewer.tsx   # Histograma RGB
-│   │   │   └── Header.tsx
-│   │   ├── lib/
-│   │   │   └── api.ts
-│   │   └── types/
-│   │       └── index.ts
-│   ├── package.json
-│   ├── tailwind.config.js
-│   └── tsconfig.json
-├── .env.example
-├── README.md
-└── start.ps1
+│   └── tests/                   # Testes unitários (engine, schema, auth, enterprise)
+├── frontend/                    # Frontend modular Next.js 14 / React 18 / TypeScript
+├── Dockerfile & render.yaml     # Deploy containerizado / Render
+└── .env.example                 # Variáveis de ambiente (GEMINI_API_KEY)
 ```
+
+### 🚀 Como Executar
+
+- **Online (Estúdio Web):** Acesse **[zaczusantos-ops.github.io/enhacepics](https://zaczusantos-ops.github.io/enhacepics/)**.
+- **Backend FastAPI Local:**
+  ```bash
+  pip install -r backend/requirements.txt
+  cp .env.example .env   # Opcional: adicione sua GEMINI_API_KEY
+  python -m uvicorn backend.app.main:app --port 8000 --reload
+  # API & Swagger Docs: http://localhost:8000/docs
+  ```
+- **Testes Unitários:**
+  ```bash
+  python -m backend.tests.test_engine
+  python -m backend.tests.test_gemini_schema
+  ```
 
 ---
 
-## 🧪 Testes Automatizados
+## English
 
-Para rodar a suíte de testes unitários:
+**ChurchPhoto Pro** is a hybrid computer-vision and photographic post-processing platform engineered for one of the hardest scenarios in digital colorimetry: **low-light stage-lit events and worship services flooded by narrow-band PAR LED stage lighting (blue, cyan, magenta, and red casts)**.
+
+Rather than applying generative filters that alter faces or identities, it pairs **Google Gemini API Structured Outputs (Pydantic schemas)** with a **deterministic mathematical image-processing engine** in Python (OpenCV, NumPy, SciPy, Pillow) plus a **live browser-based Web Studio**.
+
+### ✨ Key Capabilities
+
+- **Live Browser Studio (GitHub Pages):** Dark/light responsive studio (`index.html` + `app.js`) with HTML5 Canvas processing, Before/After comparison slider, batch ZIP export (`JSZip`), optional Supabase cloud sync, team presets, and a **3-Stage AI Culling Funnel** (burst deduplication, technical quality ranking, smart crop).
+- **Deterministic Colorimetry & Optical Engine (`backend/app/engine/`):**
+  - **Physical White Balance & Tone Curves:** Planckian Kelvin ($2500\text{K}\text{–}9000\text{K}$) & tint calibration, LED screen highlight recovery, and shadow lift.
+  - **Stage LED Chroma Suppression:** Selective chromatic attenuation targeting oversaturated blue/cyan/red-magenta PAR LED casts.
+  - **Skin-Tone Preservation:** HSV / YCrCb / Lab color-space segmentation keeping natural skin tones intact.
+  - **Optical & Denoise Pipeline:** Depth bokeh simulation, optical corrections, bilateral high-ISO denoising, adaptive unsharp masking, and DSLR RAW ingestion (`.CR2`, `.NEF`, `.ARW`, `.DNG`).
+- **Full-Stack Deployment Ready:** FastAPI backend with JWT auth & team workspaces (`backend/`), modular Next.js 14 + TypeScript frontend (`frontend/`), plus `Dockerfile` and `render.yaml`.
+
+### 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Web Studio** | HTML5 Canvas, Tailwind CSS, Vanilla JS, JSZip, Supabase JS SDK v2 |
+| **Backend & CV Engine** | Python 3.11+, FastAPI, Uvicorn, OpenCV, NumPy, SciPy, Pillow, Pydantic, PyJWT |
+| **AI Analysis** | Google Gemini API (`google-genai`) with Structured JSON Outputs |
+| **Modular Frontend** | Next.js 14, React 18, TypeScript, Tailwind CSS, Lucide Icons |
+
+### 🚀 Quick Start
+
 ```bash
+# Backend API (FastAPI)
+pip install -r backend/requirements.txt
+cp .env.example .env
+python -m uvicorn backend.app.main:app --port 8000 --reload
+
+# Run unit tests
 python -m backend.tests.test_engine
 python -m backend.tests.test_gemini_schema
 ```
+
+---
+
+<div align="center">
+  <sub>Part of the <a href="https://zaczusantos-ops.github.io">zaczusantos-ops Scientific & Olympiad Portfolio</a> · <a href="https://github.com/zaczusantos-ops">@zaczusantos-ops</a></sub>
+</div>
